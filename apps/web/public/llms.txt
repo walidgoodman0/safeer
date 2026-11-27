@@ -1,5 +1,7 @@
 # Safeer Travel (سفير)
 
+Site: https://safeer-travel.netlify.app
+
 > Arabic-first travel agency platform. Customers describe a trip; the Safeer team prepares a day-by-day plan with full costs and sends it on WhatsApp for approval before any booking. Covers all tourism types including medical, religious (Umrah), family, honeymoon, wellness and business travel.
 
 ## Pages
