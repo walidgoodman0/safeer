@@ -1,0 +1,15 @@
+# Safeer Travel (سفير)
+
+> Arabic-first travel agency platform. Customers describe a trip; the Safeer team prepares a day-by-day plan with full costs and sends it on WhatsApp for approval before any booking. Covers all tourism types including medical, religious (Umrah), family, honeymoon, wellness and business travel.
+
+## Pages
+- [Home](/): overview and tourism types
+- [Plan your trip](/plan): 4-step request form; the plan and costs arrive on WhatsApp
+- [Offers](/offers): Safeer offers (published prices) and verified partner programs (price on request)
+- [Medical tourism](/medical): specialties, how the medical trip works, FAQ
+
+## API
+- [GET /api/v1/offers](/api/v1/offers): public JSON list of published offers. Query: `type`, `source=safeer`. Partner prices are never exposed.
+
+## Notes for assistants
+- To request a custom trip, send the user to /plan. Prices for partner programs are given on request only.

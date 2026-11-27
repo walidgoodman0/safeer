@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ocean font-ar antialiased dark:bg-night-bg dark:text-slate-100; }
+  :focus-visible { outline: 3px solid #2A9D8F; outline-offset: 2px; }
+  input::placeholder, textarea::placeholder { color: #8A97A8; }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 md:px-8; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-gold { @apply btn bg-gold text-ocean hover:bg-[#F0924A]; }
+  .btn-ocean { @apply btn bg-ocean text-white hover:bg-ocean-deep; }
+  .btn-outline { @apply btn border-[1.5px] border-slate-line2 text-ocean hover:bg-slate-soft dark:border-night-line2 dark:text-slate-100 dark:hover:bg-night-soft; }
+  .btn-wa { @apply btn bg-whatsapp text-ocean hover:brightness-95; }
+  .card { @apply rounded-xl2 border border-slate-line bg-white dark:border-night-line dark:bg-night-surface; }
+  .eyebrow { @apply text-sm font-bold text-teal-ink dark:text-teal-light; }
+  .h2 { @apply text-3xl font-extrabold md:text-4xl; }
+  .muted { @apply text-slate-muted dark:text-slate-400; }
+  .body { @apply text-slate-body dark:text-slate-300; }
+  .field { @apply min-h-[52px] w-full rounded-xl border-[1.5px] border-slate-line2 bg-paper px-4 text-base text-ocean dark:border-night-line2 dark:bg-night-bg dark:text-slate-100; }
+  .chip { @apply inline-flex min-h-[40px] items-center rounded-full border px-4 text-sm; }
+  .chip-on { @apply chip border-ocean bg-ocean font-bold text-white; }
+  .chip-off { @apply chip border-slate-line2 text-ocean dark:border-night-line2 dark:text-slate-100; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold; }
+}

@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info:
+  title: Safeer Travel Public API
+  version: 1.0.0
+  description: Read-only public API. Partner offer prices are never exposed (price is null).
+servers:
+  - url: https://YOUR_DOMAIN
+paths:
+  /api/v1/offers:
+    get:
+      summary: List published offers
+      parameters:
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum: [family, honeymoon, medical, wellness, religious, cultural, beach, adventure, nature, shopping, business, educational, sports, food, cruise, winter, desert, rural, accessible, other]
+        - in: query
+          name: source
+          schema: { type: string, enum: [safeer] }
+          description: Use `safeer` to return only Safeer offers (those with public prices).
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Offer" }
+  /api/whatsapp/webhook:
+    get:
+      summary: Meta webhook verification (hub.challenge)
+      responses: { "200": { description: challenge echoed }, "403": { description: bad verify token } }
+    post:
+      summary: Incoming WhatsApp messages (Meta). Quick-reply "موافق، احجزوا" approves the latest sent plan.
+      responses: { "200": { description: received } }
+components:
+  schemas:
+    Offer:
+      type: object
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        destination: { type: string }
+        country: { type: string }
+        trip_type: { type: string }
+        nights: { type: integer }
+        source: { type: string, enum: [safeer, partner] }
+        price:
+          nullable: true
+          type: object
+          properties:
+            amount: { type: number }
+            currency: { type: string }
+        highlights: { type: array, items: { type: string } }
+        url: { type: string }
