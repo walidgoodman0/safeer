@@ -1,5 +1,7 @@
 # Safeer Travel · سفير
 
+**Live:** https://safeer-travel.netlify.app
+
 Arabic-first (RTL) travel platform. Customers request a trip, staff prepare the plan (with an **internal** AI assistant), and the customer receives the plan with full costs **on WhatsApp** and approves before any booking.
 
 ```
