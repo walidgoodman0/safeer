@@ -22,7 +22,7 @@ function Counter({ name, label, sub, value, set, min }: { name: string; label: s
           className="h-11 w-11 rounded-xl border-[1.5px] border-slate-line2 text-xl dark:border-night-line2">−</button>
         <output aria-live="polite" className="font-en text-2xl font-bold">{value}</output>
         <button type="button" aria-label={`زيادة ${label}`} onClick={() => set(Math.min(50, value + 1))}
-          className="h-11 w-11 rounded-xl bg-ocean text-xl text-white">+</button>
+          className="h-11 w-11 rounded-xl bg-violet text-xl text-white shadow-glow">+</button>
       </span>
       <input type="hidden" name={name} value={value} />
     </div>
@@ -90,7 +90,7 @@ export function PlanForm({ initial }: { initial: { destination?: string; days?: 
           <div role="radiogroup" aria-label="مستوى الميزانية" className="grid gap-3 sm:grid-cols-3">
             {BUDGETS.map((b) => (
               <button key={b.v} type="button" role="radio" aria-checked={budget === b.v} onClick={() => setBudget(b.v)}
-                className={`flex flex-col gap-1.5 rounded-2xl border-[1.5px] p-4 text-right ${budget === b.v ? "border-ocean bg-ocean text-white" : "border-slate-line2 dark:border-night-line2"}`}>
+                className={`flex flex-col gap-1.5 rounded-2xl border-[1.5px] p-4 text-right ${budget === b.v ? "border-violet bg-violet/20 text-white shadow-glow" : "border-night-line2 hover:border-violet/60"}`}>
                 <span className="text-lg font-extrabold">{b.label}</span><span className="text-sm leading-6 opacity-85">{b.sub}</span>
               </button>
             ))}

@@ -3,27 +3,32 @@
 @tailwind utilities;
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; }
-  body { @apply bg-paper text-ocean font-ar antialiased dark:bg-night-bg dark:text-slate-100; }
-  :focus-visible { outline: 3px solid #2A9D8F; outline-offset: 2px; }
-  input::placeholder, textarea::placeholder { color: #8A97A8; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  body { @apply bg-ink font-ar text-ink-text antialiased; }
+  :focus-visible { outline: 3px solid #7C5CFF; outline-offset: 2px; }
+  input::placeholder, textarea::placeholder { color: #6B7494; }
+  ::selection { background: rgba(124, 92, 255, 0.45); }
 }
 
 @layer components {
   .container-site { @apply mx-auto w-full max-w-site px-5 md:px-8; }
-  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60; }
-  .btn-gold { @apply btn bg-gold text-ocean hover:bg-[#F0924A]; }
-  .btn-ocean { @apply btn bg-ocean text-white hover:bg-ocean-deep; }
-  .btn-outline { @apply btn border-[1.5px] border-slate-line2 text-ocean hover:bg-slate-soft dark:border-night-line2 dark:text-slate-100 dark:hover:bg-night-soft; }
-  .btn-wa { @apply btn bg-whatsapp text-ocean hover:brightness-95; }
-  .card { @apply rounded-xl2 border border-slate-line bg-white dark:border-night-line dark:bg-night-surface; }
-  .eyebrow { @apply text-sm font-bold text-teal-ink dark:text-teal-light; }
-  .h2 { @apply text-3xl font-extrabold md:text-4xl; }
-  .muted { @apply text-slate-muted dark:text-slate-400; }
-  .body { @apply text-slate-body dark:text-slate-300; }
-  .field { @apply min-h-[52px] w-full rounded-xl border-[1.5px] border-slate-line2 bg-paper px-4 text-base text-ocean dark:border-night-line2 dark:bg-night-bg dark:text-slate-100; }
-  .chip { @apply inline-flex min-h-[40px] items-center rounded-full border px-4 text-sm; }
-  .chip-on { @apply chip border-ocean bg-ocean font-bold text-white; }
-  .chip-off { @apply chip border-slate-line2 text-ocean dark:border-night-line2 dark:text-slate-100; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 font-bold transition disabled:cursor-not-allowed disabled:opacity-60; }
+  /* primary — violet with glow */
+  .btn-gold { @apply btn bg-violet text-white shadow-glow hover:bg-violet-hover; }
+  /* secondary — glass */
+  .btn-ocean { @apply btn border border-white/15 bg-white/5 text-white hover:border-violet/60 hover:bg-white/10; }
+  .btn-outline { @apply btn border-[1.5px] border-night-line2 text-ink-text hover:border-violet/60 hover:bg-night-soft; }
+  .btn-wa { @apply btn bg-whatsapp text-ink hover:brightness-110; }
+  .card { @apply rounded-xl2 border border-night-line bg-night-surface transition-colors; }
+  a.card:hover { @apply border-violet/60; }
+  .eyebrow { @apply text-sm font-bold tracking-wide text-cyan-light; }
+  .h2 { @apply text-3xl font-extrabold text-white md:text-4xl; }
+  .muted { @apply text-slate-muted; }
+  .body { @apply text-slate-body; }
+  .field { @apply min-h-[52px] w-full rounded-xl border-[1.5px] border-night-line2 bg-ink px-4 text-base text-ink-text outline-none transition focus:border-violet; }
+  .chip { @apply inline-flex min-h-[40px] items-center rounded-full border px-4 text-sm transition; }
+  .chip-on { @apply chip border-violet bg-violet font-bold text-white shadow-glow; }
+  .chip-off { @apply chip border-night-line2 text-ink-text hover:border-violet/60; }
   .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold; }
+  .neon-text { @apply bg-gradient-to-l from-cyan to-violet-light bg-clip-text text-transparent; }
 }

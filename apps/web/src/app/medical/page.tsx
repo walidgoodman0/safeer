@@ -32,10 +32,11 @@ export default function Medical() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <Header active="/medical" />
-      <section className="bg-ocean text-white">
-        <div className="container-site flex flex-col gap-5 py-16">
-          <h1 className="max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">علاجك في المركز المناسب،<br /><span className="text-teal-light">ورحلتك منظّمة بالكامل.</span></h1>
-          <p className="max-w-2xl text-lg leading-9 text-[#C9D4E0]">قارن المستشفيات والمراكز الطبية، واستلم تقديرات تكلفة من أكثر من مركز، ثم احجز العلاج مع الطيران والإقامة والمترجم في باقة واحدة.</p>
+      <section className="relative overflow-hidden bg-ink text-white">
+        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-cyan/15 blur-[120px]" />
+        <div className="container-site relative flex flex-col gap-5 py-16">
+          <h1 className="max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">علاجك في المركز المناسب،<br /><span className="neon-text">ورحلتك منظّمة بالكامل.</span></h1>
+          <p className="max-w-2xl text-lg leading-9 text-slate-body">قارن المستشفيات والمراكز الطبية، واستلم تقديرات تكلفة من أكثر من مركز، ثم احجز العلاج مع الطيران والإقامة والمترجم في باقة واحدة.</p>
           <div className="flex flex-wrap gap-3">
             <Link href="/plan?type=medical" className="btn-gold min-h-[52px]">اطلب تقدير تكلفة العلاج</Link>
             <a href={waLink("مرحباً، أستفسر عن السياحة العلاجية")} target="_blank" rel="noopener noreferrer" className="btn-wa min-h-[52px]"><WhatsApp size={18} /> تحدّث مع منسّق</a>
@@ -54,7 +55,7 @@ export default function Medical() {
             ))}
           </div>
         </section>
-        <section aria-labelledby="how-h" className="rounded-[28px] border border-[#BFE3DD] bg-teal-soft p-8 dark:border-[#1F4A47] dark:bg-[#0F2A2C] md:p-10">
+        <section aria-labelledby="how-h" className="rounded-[28px] border border-cyan/25 bg-cyan-deep p-8 md:p-10">
           <h2 id="how-h" className="h2">خمس خطوات، ومنسّق واحد يتابعك</h2>
           <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {STEPS.map(([t, d], i) => (

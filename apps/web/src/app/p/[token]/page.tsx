@@ -85,7 +85,7 @@ export default async function CustomerPlan({ params }: { params: Promise<{ token
         ) : (
           <form action={respond} className="flex flex-col gap-3 rounded-3xl bg-ocean p-6 text-white">
             <span className="text-lg font-extrabold">هل تناسبك الخطة؟</span>
-            <span className="text-sm text-[#C9D4E0]">لن نحجز أو نطلب أي دفعة قبل موافقتك.</span>
+            <span className="text-sm text-slate-body">لن نحجز أو نطلب أي دفعة قبل موافقتك.</span>
             <div className="grid gap-2.5 sm:grid-cols-2">
               <button name="answer" value="approved" className="btn-wa min-h-[52px]">موافق، احجزوا</button>
               <button name="answer" value="changes" className="btn min-h-[52px] border border-white/30 text-white">أريد تعديلاً</button>

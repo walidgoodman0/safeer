@@ -32,7 +32,7 @@ export default async function OffersPage({ searchParams }: { searchParams: Promi
       <section className="bg-ocean pb-10 text-white">
         <div className="container-site flex flex-col gap-2.5 pt-5">
           <h1 className="text-4xl font-extrabold md:text-5xl">سوق العروض</h1>
-          <p className="max-w-2xl text-lg leading-9 text-[#C9D4E0]">عروض سفير بأسعار مُعلنة ومضمونة، وبرامج الشركات الشريكة الموثّقة — اطلب سعرها على واتساب.</p>
+          <p className="max-w-2xl text-lg leading-9 text-slate-body">عروض سفير بأسعار مُعلنة ومضمونة، وبرامج الشركات الشريكة الموثّقة — اطلب سعرها على واتساب.</p>
         </div>
       </section>
       <main className="container-site flex flex-col gap-5 pb-24 pt-7">

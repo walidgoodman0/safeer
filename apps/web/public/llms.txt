@@ -7,6 +7,7 @@ Site: https://safeer-travel.netlify.app
 ## Pages
 - [Home](/): overview and tourism types
 - [Plan your trip](/plan): 4-step request form; the plan and costs arrive on WhatsApp
+- [Cheapest flights](/flights): lowest fares by month from Aviasales data; book on Aviasales or ask Safeer for a full trip
 - [Offers](/offers): Safeer offers (published prices) and verified partner programs (price on request)
 - [Medical tourism](/medical): specialties, how the medical trip works, FAQ
 

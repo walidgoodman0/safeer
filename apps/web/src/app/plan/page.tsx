@@ -25,7 +25,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
       <section className="bg-ocean pb-16 text-white">
         <div className="container-site flex flex-col gap-3 pt-6">
           <h1 className="text-4xl font-extrabold md:text-5xl">خطّط رحلتك معنا</h1>
-          <p className="max-w-2xl text-lg leading-9 text-[#C9D4E0]">أجب عن أربعة أسئلة سريعة، ويجهّز فريقنا خطتك الكاملة مع التكاليف ويرسلها لك على واتساب.</p>
+          <p className="max-w-2xl text-lg leading-9 text-slate-body">أجب عن أربعة أسئلة سريعة، ويجهّز فريقنا خطتك الكاملة مع التكاليف ويرسلها لك على واتساب.</p>
         </div>
       </section>
       <main className="container-site -mt-7 flex flex-wrap items-start gap-6 pb-24">
@@ -46,7 +46,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
           </div>
           <div className="flex flex-col gap-3 rounded-3xl bg-ocean p-6 text-white">
             <span className="text-lg font-extrabold">تفضّل الحديث مباشرة؟</span>
-            <span className="leading-8 text-[#C9D4E0]">راسلنا على واتساب وسيساعدك أحد أفراد فريقنا.</span>
+            <span className="leading-8 text-slate-body">راسلنا على واتساب وسيساعدك أحد أفراد فريقنا.</span>
             <a href={waLink("مرحباً، أريد التخطيط لرحلة")} target="_blank" rel="noopener noreferrer" className="btn-wa"><WhatsApp /> راسلنا على واتساب</a>
           </div>
         </aside>
