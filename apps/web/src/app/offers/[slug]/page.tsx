@@ -7,6 +7,8 @@ import { Check, WhatsApp, X } from "@/components/icons";
 import { formatMoney, getOffer } from "@/lib/data";
 import { SITE_URL, waLink } from "@/lib/env";
 import { TRIP_TYPE_LABELS } from "@/lib/types";
+import { photoForOffer } from "@/lib/places";
+import { Photo } from "@/components/Photo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,6 +22,7 @@ export default async function OfferPage({ params }: Props) {
   const o = await getOffer((await params).slug);
   if (!o) notFound();
   const price = o.is_safeer ? formatMoney(o.price_per_person, o.currency) : null;
+  const photo = photoForOffer(o);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Trip", name: o.title, url: `${SITE_URL}/offers/${o.slug}`,
     itinerary: o.itinerary.map((d) => ({ "@type": "TouristAttraction", name: d.title })),
@@ -35,9 +38,11 @@ export default async function OfferPage({ params }: Props) {
         <nav aria-label="مسار التنقل" className="flex gap-2 text-sm muted">
           <Link href="/">الرئيسية</Link><span aria-hidden>/</span><Link href="/offers">العروض</Link><span aria-hidden>/</span><span className="text-ocean dark:text-white">{o.title}</span>
         </nav>
-        <div className="relative flex h-64 items-end rounded-[26px] p-7 text-white md:h-80" style={{ background: o.cover_color }}>
-          <span className={`badge absolute right-5 top-5 ${o.is_safeer ? "bg-gold text-ocean" : "bg-white/90 text-ocean"}`}>{o.is_safeer ? "عرض سفير · سعر مضمون" : `شريك · ${o.company_name ?? ""}`}</span>
-          <div className="flex flex-col gap-1">
+        <div className="relative flex h-72 items-end overflow-hidden rounded-[26px] p-7 text-white md:h-[420px]" style={{ background: o.cover_color }}>
+          {photo && <Photo id={photo} alt={`${o.destination}، ${o.country}`} priority sizes="100vw" className="absolute inset-0 h-full w-full" />}
+          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+          <span className={`badge absolute right-5 top-5 z-10 ${o.is_safeer ? "bg-gold text-ocean" : "bg-white/90 text-ocean"}`}>{o.is_safeer ? "عرض سفير · سعر مضمون" : `شريك · ${o.company_name ?? ""}`}</span>
+          <div className="relative flex flex-col gap-1">
             <span className="opacity-85">{o.country} · {TRIP_TYPE_LABELS[o.trip_type]}</span>
             <h1 className="text-3xl font-extrabold md:text-5xl">{o.title} · {o.nights} ليالٍ</h1>
           </div>

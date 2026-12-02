@@ -7,15 +7,17 @@ import { recordResponse } from "@/lib/plan-response";
 import { SAMPLE_PLAN } from "@/lib/sample-data";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import type { Plan } from "@/lib/types";
+import { placeFor, PHOTOS } from "@/lib/places";
+import { Photo } from "@/components/Photo";
 
 export const metadata = { title: "خطة رحلتك", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
-type Row = Plan & { trip_requests: { name: string } | null };
+type Row = Plan & { trip_requests: { name: string; destination?: string } | null };
 
 async function load(token: string): Promise<Row | null> {
-  if (isDemo) return token === "demo" ? { ...SAMPLE_PLAN, costs: [{ label: "الطيران", amount: 0 }], trip_requests: { name: "أحمد" } } : null;
-  const { data } = await supabaseAdmin().from("plans").select("*, trip_requests(name)").eq("public_token", token)
+  if (isDemo) return token === "demo" ? { ...SAMPLE_PLAN, costs: [{ label: "الطيران", amount: 0 }], trip_requests: { name: "أحمد", destination: "إسطنبول" } } : null;
+  const { data } = await supabaseAdmin().from("plans").select("*, trip_requests(name, destination)").eq("public_token", token)
     .in("status", ["sent", "approved", "changes_requested", "booked"]).maybeSingle();
   return (data as Row) ?? null;
 }
@@ -39,7 +41,13 @@ export default async function CustomerPlan({ params }: { params: Promise<{ token
 
   return (
     <main className="min-h-screen pb-20">
-      <header className="bg-ocean py-5"><div className="container-site max-w-3xl"><Logo /></div></header>
+      <header className="relative overflow-hidden bg-ocean">
+        <Photo id={(placeFor(`${plan.trip_requests?.destination ?? ""} ${plan.title}`) ?? PHOTOS.hero).photo} alt="" priority sizes="100vw" className="absolute inset-0 h-full w-full" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/60 to-ink" />
+        <div className="container-site relative flex max-w-3xl flex-col gap-16 pb-8 pt-5"><Logo />
+          <span className="badge self-start bg-kiwi text-ink">خطتك الخاصة</span>
+        </div>
+      </header>
       <div className="container-site flex max-w-3xl flex-col gap-6 pt-8">
         <div className="flex flex-col gap-2">
           <span className="muted">أهلاً {plan.trip_requests?.name}، هذه خطة رحلتك</span>

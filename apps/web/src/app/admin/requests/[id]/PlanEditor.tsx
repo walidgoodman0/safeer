@@ -111,7 +111,7 @@ export function PlanEditor({ requestId, initial, sentLink, customerName, aiReady
         <section aria-labelledby="wa-h" className="flex flex-col gap-3 rounded-xl2 bg-ocean p-5 text-white">
           <h2 id="wa-h" className="font-extrabold">الإرسال للعميل</h2>
           <p className="whitespace-pre-line rounded-xl bg-white p-3 text-sm leading-7 text-ocean">{`أهلاً ${customerName}، خطة رحلتك من سفير جاهزة مع التكاليف كاملة. راجعها ووافق من هنا: [رابط الخطة]`}</p>
-          {!waReady && <p className="text-xs text-cyan-light">واتساب غير مُعدّ: سيُحفظ الرابط لترسله يدوياً.</p>}
+          {!waReady && <p className="text-xs text-kiwi-light">واتساب غير مُعدّ: سيُحفظ الرابط لترسله يدوياً.</p>}
           {link && <a href={link} target="_blank" rel="noopener noreferrer" className="break-all font-en text-xs text-teal-light underline">{link}</a>}
           <div className="flex gap-2">
             <button type="button" disabled={pending} onClick={() => run(() => savePlan(requestId, plan))} className="btn flex-1 border border-white/25 text-white">حفظ كمسودة</button>

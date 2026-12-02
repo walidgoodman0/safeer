@@ -50,7 +50,7 @@ export function PlaceInput({ name, label, defaultCode, placeholder, required }: 
           {items.map((p, i) => (
             <li key={p.code + p.type} role="option" aria-selected={i === active}
               onMouseDown={(e) => { e.preventDefault(); pick(p); }}
-              className={`cursor-pointer rounded-lg px-3 py-2.5 ${i === active ? "bg-violet/25" : "hover:bg-night-soft"}`}>{p.label}</li>
+              className={`cursor-pointer rounded-lg px-3 py-2.5 ${i === active ? "bg-kiwi/25" : "hover:bg-night-soft"}`}>{p.label}</li>
           ))}
         </ul>
       )}

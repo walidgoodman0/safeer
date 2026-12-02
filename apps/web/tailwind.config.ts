@@ -1,24 +1,23 @@
 import type { Config } from "tailwindcss";
 
-// "Night & neon" design tokens — dark-first.
-// Legacy token names (ocean, gold, teal, slate, night) are kept so existing markup keeps working,
-// but now resolve to the neon palette: violet = primary actions, cyan = highlights.
+// "Black & kiwi" design tokens — dark-first.
+// kiwi = primary actions & highlights (always paired with dark text for contrast).
+// Legacy token names (ocean, gold, teal, slate, night) resolve to the same palette so older markup keeps working.
+const KIWI = "#9AE33B";
 const config: Config = {
   darkMode: "class",
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        violet: { DEFAULT: "#7C5CFF", hover: "#8F73FF", light: "#B9A8FF", deep: "#1C1640" },
-        cyan: { DEFAULT: "#22D3EE", light: "#67E8F9", deep: "#0B2A33" },
-        ink: { DEFAULT: "#0B0F1A", text: "#E8ECF7" },
-        // legacy names → neon palette
-        ocean: { DEFAULT: "#0E1324", deep: "#070A12" },
-        gold: { DEFAULT: "#22D3EE" },
-        teal: { DEFAULT: "#7C5CFF", ink: "#B9A8FF", light: "#B9A8FF", soft: "#1C1640" },
-        slate: { ink: "#E8ECF7", body: "#C3CAE0", muted: "#9AA3BF", line: "#232A45", line2: "#343C60", soft: "#161B2E" },
-        paper: "#0B0F1A",
-        night: { bg: "#0B0F1A", surface: "#121829", soft: "#161B2E", line: "#232A45", line2: "#343C60" },
+        kiwi: { DEFAULT: KIWI, hover: "#B0EE5E", light: "#C9F59A", deep: "#16210A", seed: "#2B1E12" },
+        ink: { DEFAULT: "#0A0A0A", text: "#EDEDED" },
+        ocean: { DEFAULT: "#121212", deep: "#050505" },
+        gold: { DEFAULT: KIWI },
+        teal: { DEFAULT: KIWI, ink: "#C9F59A", light: "#C9F59A", soft: "#16210A" },
+        slate: { ink: "#EDEDED", body: "#C7C7C7", muted: "#8F8F8F", line: "#262626", line2: "#383838", soft: "#1B1B1B" },
+        paper: "#0A0A0A",
+        night: { bg: "#0A0A0A", surface: "#131313", soft: "#1B1B1B", line: "#262626", line2: "#383838" },
         whatsapp: "#25D366",
       },
       fontFamily: {
@@ -27,10 +26,9 @@ const config: Config = {
       },
       borderRadius: { xl2: "1.25rem", xl3: "1.75rem" },
       boxShadow: {
-        card: "0 8px 24px rgba(0,0,0,0.35)",
-        lift: "0 30px 80px rgba(0,0,0,0.55)",
-        glow: "0 0 0 1px rgba(124,92,255,0.45), 0 10px 40px rgba(124,92,255,0.35)",
-        "glow-cyan": "0 0 0 1px rgba(34,211,238,0.45), 0 10px 40px rgba(34,211,238,0.25)",
+        card: "0 8px 24px rgba(0,0,0,0.45)",
+        lift: "0 30px 80px rgba(0,0,0,0.65)",
+        glow: "0 0 0 1px rgba(154,227,59,0.45), 0 10px 36px rgba(154,227,59,0.22)",
       },
       maxWidth: { site: "80rem" },
     },

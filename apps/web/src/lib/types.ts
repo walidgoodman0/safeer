@@ -38,6 +38,8 @@ export interface Offer {
   itinerary: { day: string; title: string; text: string }[];
   company_name: string | null;
   cover_color: string;
+  /** Unsplash photo id ("1589561454226-796a8aa89b05"). Empty → picked from the destination. */
+  cover_image?: string | null;
 }
 
 export interface TripRequest {

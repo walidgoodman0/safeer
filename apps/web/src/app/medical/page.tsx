@@ -4,6 +4,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Cross, Shield, WhatsApp } from "@/components/icons";
 import { waLink } from "@/lib/env";
+import { PHOTOS } from "@/lib/places";
+import { Photo } from "@/components/Photo";
 
 export const metadata: Metadata = {
   title: "السياحة العلاجية",
@@ -33,8 +35,9 @@ export default function Medical() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <Header active="/medical" />
       <section className="relative overflow-hidden bg-ink text-white">
-        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-cyan/15 blur-[120px]" />
-        <div className="container-site relative flex flex-col gap-5 py-16">
+        <Photo id={PHOTOS.medical.photo} alt="" priority sizes="100vw" className="absolute inset-0 h-full w-full" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-l from-ink via-ink/85 to-ink/40" />
+        <div className="container-site relative flex flex-col gap-5 py-20 md:py-28">
           <h1 className="max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">علاجك في المركز المناسب،<br /><span className="neon-text">ورحلتك منظّمة بالكامل.</span></h1>
           <p className="max-w-2xl text-lg leading-9 text-slate-body">قارن المستشفيات والمراكز الطبية، واستلم تقديرات تكلفة من أكثر من مركز، ثم احجز العلاج مع الطيران والإقامة والمترجم في باقة واحدة.</p>
           <div className="flex flex-wrap gap-3">
@@ -55,7 +58,7 @@ export default function Medical() {
             ))}
           </div>
         </section>
-        <section aria-labelledby="how-h" className="rounded-[28px] border border-cyan/25 bg-cyan-deep p-8 md:p-10">
+        <section aria-labelledby="how-h" className="rounded-[28px] border border-kiwi/25 bg-kiwi-deep p-8 md:p-10">
           <h2 id="how-h" className="h2">خمس خطوات، ومنسّق واحد يتابعك</h2>
           <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {STEPS.map(([t, d], i) => (

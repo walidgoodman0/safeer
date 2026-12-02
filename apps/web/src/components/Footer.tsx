@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="border-t border-white/5 bg-ocean-deep text-slate-muted">
       <div className="container-site grid gap-9 py-14 sm:grid-cols-3">
         <div className="flex flex-col gap-3">
-          <span className="text-2xl font-extrabold text-white">سفير <span className="font-en text-sm text-cyan-light">Safeer Travel</span></span>
+          <span className="text-2xl font-extrabold text-white">سفير <span className="font-en text-sm text-kiwi-light">Safeer Travel</span></span>
           <p className="leading-8">نخطط رحلتك ونحجزها لك — من الفكرة حتى العودة، بكل أنواع السياحة.</p>
         </div>
         <nav aria-label="المنصة" className="flex flex-col gap-2.5">
