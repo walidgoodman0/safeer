@@ -28,6 +28,8 @@ export interface Offer {
   country: string;
   trip_type: TripType;
   nights: number;
+  /** Full program description shown on cards (trimmed) and the program page. */
+  description?: string | null;
   /** true = Safeer's own offer (price shown). false = partner offer (price on request). */
   is_safeer: boolean;
   price_per_person: number | null;

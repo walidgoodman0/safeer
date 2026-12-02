@@ -9,6 +9,7 @@ import { SITE_URL, waLink } from "@/lib/env";
 import { TRIP_TYPE_LABELS } from "@/lib/types";
 import { photoForOffer } from "@/lib/places";
 import { Photo } from "@/components/Photo";
+import { durationLabel } from "@/components/OfferCard";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -36,22 +37,29 @@ export default async function OfferPage({ params }: Props) {
       <Header active="/offers" />
       <main className="container-site flex flex-col gap-7 pb-24 pt-7">
         <nav aria-label="مسار التنقل" className="flex gap-2 text-sm muted">
-          <Link href="/">الرئيسية</Link><span aria-hidden>/</span><Link href="/offers">العروض</Link><span aria-hidden>/</span><span className="text-ocean dark:text-white">{o.title}</span>
+          <Link href="/">الرئيسية</Link><span aria-hidden>/</span><Link href="/offers">برامجنا</Link><span aria-hidden>/</span><span className="text-ocean dark:text-white">{o.title}</span>
         </nav>
         <div className="relative flex h-72 items-end overflow-hidden rounded-[26px] p-7 text-white md:h-[420px]" style={{ background: o.cover_color }}>
           {photo && <Photo id={photo} alt={`${o.destination}، ${o.country}`} priority sizes="100vw" className="absolute inset-0 h-full w-full" />}
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-          <span className={`badge absolute right-5 top-5 z-10 ${o.is_safeer ? "bg-gold text-ocean" : "bg-white/90 text-ocean"}`}>{o.is_safeer ? "عرض سفير · سعر مضمون" : `شريك · ${o.company_name ?? ""}`}</span>
+          <span className="badge absolute right-5 top-5 z-10 bg-kiwi text-ink">برنامج من سفير</span>
           <div className="relative flex flex-col gap-1">
             <span className="opacity-85">{o.country} · {TRIP_TYPE_LABELS[o.trip_type]}</span>
-            <h1 className="text-3xl font-extrabold md:text-5xl">{o.title} · {o.nights} ليالٍ</h1>
+            <h1 className="text-3xl font-extrabold md:text-5xl">{o.title}</h1>
+            <span className="text-lg font-bold text-kiwi-light">{durationLabel(o.nights)} · {o.destination}</span>
           </div>
         </div>
 
         <div className="flex flex-wrap items-start gap-7">
           <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
+            {o.description && (
+              <section aria-labelledby="about-h" className="flex flex-col gap-3">
+                <h2 id="about-h" className="text-2xl font-extrabold">عن البرنامج</h2>
+                <p className="text-lg leading-9 body">{o.description}</p>
+              </section>
+            )}
             <div className="flex flex-wrap gap-2">
-              {o.highlights.map((h) => <span key={h} className="card px-3 py-2 text-sm font-medium">{h}</span>)}
+              {o.highlights.map((h) => <span key={h} className="card px-3 py-2 text-sm font-medium">✓ {h}</span>)}
             </div>
             {o.itinerary.length > 0 && (
               <section aria-labelledby="it-h" className="flex flex-col gap-3">
@@ -69,7 +77,7 @@ export default async function OfferPage({ params }: Props) {
               </section>
             )}
             {(o.includes.length > 0 || o.excludes.length > 0) && (
-              <section aria-label="ما يشمله العرض" className="grid gap-4 sm:grid-cols-2">
+              <section aria-label="ما يشمله البرنامج" className="grid gap-4 sm:grid-cols-2">
                 <div className="card flex flex-col gap-3 p-5"><h3 className="text-lg font-extrabold">يشمل</h3>
                   <ul className="flex flex-col gap-2.5">{o.includes.map((x) => <li key={x} className="flex gap-2.5 body"><Check className="mt-1 flex-none text-teal" size={18} />{x}</li>)}</ul></div>
                 <div className="card flex flex-col gap-3 p-5"><h3 className="text-lg font-extrabold">لا يشمل</h3>
@@ -78,20 +86,22 @@ export default async function OfferPage({ params }: Props) {
             )}
           </div>
 
-          <aside aria-label="الحجز" className="card sticky top-5 flex flex-[1_1_340px] flex-col gap-4 border-2 border-gold p-6 shadow-card dark:border-gold">
-            {o.is_safeer ? (
-              <span className="flex flex-col gap-0.5"><span className="text-[13px] muted">السعر للشخص · بالغ</span>
-                <span className="font-en text-4xl font-bold">{price ?? "—"}</span>
-                <span className="text-[13px] font-bold text-teal-ink dark:text-teal-light">✓ سعر مضمون من سفير</span></span>
-            ) : (
-              <span className="flex flex-col gap-1"><span className="text-xl font-extrabold">السعر عند الطلب</span>
-                <span className="text-sm muted">يصلك السعر المفصّل على واتساب خلال وقت قصير.</span></span>
-            )}
-            <Link href={`/plan?offer=${o.slug}&destination=${encodeURIComponent(o.destination)}&days=${o.nights + 1}&type=${o.trip_type}`} className="btn-gold min-h-[54px] text-[17px]">
-              {o.is_safeer ? "احجز هذا العرض" : "اطلب السعر"}
+          <aside aria-label="الحجز" className="card sticky top-24 flex flex-[1_1_340px] flex-col gap-4 border-2 border-kiwi/60 p-6 shadow-glow">
+            <span className="flex flex-col gap-1">
+              <span className="text-[13px] muted">{durationLabel(o.nights)}</span>
+              {price ? (
+                <><span className="text-[13px] muted">يبدأ من · للشخص</span><span className="font-en text-4xl font-bold text-kiwi">{price}</span></>
+              ) : (
+                <><span className="text-2xl font-extrabold">السعر عند الطلب</span><span className="text-sm muted">نرسل لك السعر حسب موعدك وعدد المسافرين.</span></>
+              )}
+            </span>
+            <a href={waLink(`مرحباً سفير، أريد حجز برنامج: ${o.title} (${durationLabel(o.nights)})`)} target="_blank" rel="noopener noreferrer" className="btn-gold min-h-[54px] text-[17px]">
+              <WhatsApp size={20} /> احجز عبر واتساب
+            </a>
+            <Link href={`/plan?offer=${o.slug}&destination=${encodeURIComponent(o.destination)}&days=${o.nights + 1}&type=${o.trip_type}`} className="btn-outline">
+              أرسل طلب حجز بالتفاصيل
             </Link>
-            <a href={waLink(`مرحباً، أستفسر عن عرض: ${o.title}`)} target="_blank" rel="noopener noreferrer" className="btn-wa"><WhatsApp size={18} /> اسأل عن العرض على واتساب</a>
-            <Link href="/plan" className="text-center text-sm font-bold text-teal-ink dark:text-teal-light">تريد تعديلاً على البرنامج؟ خطّط رحلتك معنا</Link>
+            <Link href={`/plan?destination=${encodeURIComponent(o.destination)}&type=${o.trip_type}`} className="text-center text-sm font-bold text-kiwi-light">تريد تعديلاً على البرنامج؟ صمّم رحلتك بنفسك</Link>
           </aside>
         </div>
       </main>

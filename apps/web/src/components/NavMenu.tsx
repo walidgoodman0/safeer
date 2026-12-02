@@ -91,7 +91,7 @@ export function NavMenu({ groups, active }: { groups: NavGroup[]; active?: strin
                 )}
               </div>
             ))}
-            <Link href="/plan" onClick={() => setMobile(false)} className="btn-gold min-h-[52px]">خطّط رحلتك معنا</Link>
+            <Link href="/offers" onClick={() => setMobile(false)} className="btn-gold min-h-[52px]">تصفّح برامجنا</Link>
           </div>
         </nav>
       )}

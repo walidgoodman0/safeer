@@ -6,7 +6,7 @@ import { waLink } from "@/lib/env";
 import { PlanForm } from "./PlanForm";
 
 export const metadata: Metadata = {
-  title: "خطط رحلتك معنا",
+  title: "صمّم رحلتك بنفسك",
   description: "أجب عن أربعة أسئلة سريعة، ويجهّز فريق سفير خطتك الكاملة مع التكاليف ويرسلها لك على واتساب.",
 };
 
@@ -24,7 +24,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
       <Header active="/plan" />
       <section className="bg-ocean pb-16 text-white">
         <div className="container-site flex flex-col gap-3 pt-6">
-          <h1 className="text-4xl font-extrabold md:text-5xl">خطّط رحلتك معنا</h1>
+          <h1 className="text-4xl font-extrabold md:text-5xl">صمّم رحلتك بنفسك</h1>
           <p className="max-w-2xl text-lg leading-9 text-slate-body">أجب عن أربعة أسئلة سريعة، ويجهّز فريقنا خطتك الكاملة مع التكاليف ويرسلها لك على واتساب.</p>
         </div>
       </section>

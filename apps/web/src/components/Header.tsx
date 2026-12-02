@@ -4,19 +4,19 @@ import { NavMenu, type NavGroup } from "./NavMenu";
 
 export const NAV: NavGroup[] = [
   { label: "الرئيسية", href: "/" },
+  { label: "برامجنا", href: "/offers" },
   {
     label: "اكتشف",
     items: [
       { href: "/#destinations", label: "الوجهات", desc: "إسطنبول، دبي، طرابزون والمزيد" },
-      { href: "/offers", label: "العروض", desc: "عروض سفير وبرامج الشركاء" },
       { href: "/medical", label: "السياحة العلاجية", desc: "مراكز معتمدة وتقدير تكلفة" },
     ],
   },
   {
-    label: "احجز",
+    label: "خدمات",
     items: [
       { href: "/flights", label: "طيران بأرخص سعر", desc: "أرخص الأسعار لكل شهر" },
-      { href: "/plan", label: "خطّط رحلتك معنا", desc: "خطة وتكاليف على واتساب" },
+      { href: "/plan", label: "صمّم رحلتك بنفسك", desc: "خطة وتكاليف على واتساب" },
     ],
   },
 ];
@@ -27,7 +27,7 @@ export function Header({ active }: { active?: string }) {
       <div className="container-site flex items-center gap-4 py-3.5">
         <Logo />
         <NavMenu groups={NAV} active={active} />
-        <Link href="/plan" className="btn-gold hidden sm:inline-flex">خطّط رحلتك</Link>
+        <Link href="/offers" className="btn-gold hidden sm:inline-flex">تصفّح برامجنا</Link>
       </div>
     </header>
   );

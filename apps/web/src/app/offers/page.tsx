@@ -3,56 +3,64 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { OfferCard } from "@/components/OfferCard";
+import { Photo } from "@/components/Photo";
 import { listOffers } from "@/lib/data";
+import { PHOTOS, PLACES, placeFor } from "@/lib/places";
 import { TRIP_TYPE_LABELS, type TripType } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "سوق العروض",
-  description: "عروض سفير بأسعار مُعلنة ومضمونة، وبرامج الشركات الشريكة الموثّقة.",
+  title: "برامجنا",
+  description: "برامج سفير السياحية المتكاملة: إسطنبول، طرابزون، دبي، عمرة، ماليزيا، جورجيا، باكو، البحر الميت والسياحة العلاجية — يوماً بيوم مع كل ما يشمله البرنامج.",
 };
 export const revalidate = 300;
 
-const TYPES: TripType[] = ["family", "medical", "religious", "honeymoon", "adventure", "wellness", "nature", "cultural"];
-const SOURCES = [{ v: "", label: "كل العروض" }, { v: "safeer", label: "عروض سفير" }, { v: "partners", label: "شركات شريكة" }];
+export default async function ProgramsPage({ searchParams }: { searchParams: Promise<{ type?: string; dest?: string }> }) {
+  const { type, dest } = await searchParams;
+  const all = await listOffers({ safeerOnly: true });
+  const types = Array.from(new Set(all.map((p) => p.trip_type))) as TripType[];
+  const dests = PLACES.filter((pl) => all.some((p) => placeFor(`${p.destination} ${p.title} ${p.country}`)?.key === pl.key));
+  const programs = all
+    .filter((p) => !type || p.trip_type === type)
+    .filter((p) => !dest || placeFor(`${p.destination} ${p.title} ${p.country}`)?.key === dest);
+  const destPlace = dest ? PLACES.find((p) => p.key === dest) : null;
 
-export default async function OffersPage({ searchParams }: { searchParams: Promise<{ type?: string; source?: string }> }) {
-  const { type, source } = await searchParams;
-  const all = await listOffers({ type: type && type in TRIP_TYPE_LABELS ? type : undefined });
-  const offers = all.filter((o) => (source === "safeer" ? o.is_safeer : source === "partners" ? !o.is_safeer : true));
-  const href = (p: { type?: string; source?: string }) => {
+  const href = (p: { type?: string; dest?: string }) => {
     const q = new URLSearchParams();
-    const t = p.type ?? type; const s = p.source ?? source;
-    if (t) q.set("type", t); if (s) q.set("source", s);
+    const t = p.type ?? type; const d = p.dest ?? dest;
+    if (t) q.set("type", t); if (d) q.set("dest", d);
     const qs = q.toString(); return qs ? `/offers?${qs}` : "/offers";
   };
 
   return (
     <>
       <Header active="/offers" />
-      <section className="bg-ocean pb-10 text-white">
-        <div className="container-site flex flex-col gap-2.5 pt-5">
-          <h1 className="text-4xl font-extrabold md:text-5xl">سوق العروض</h1>
-          <p className="max-w-2xl text-lg leading-9 text-slate-body">عروض سفير بأسعار مُعلنة ومضمونة، وبرامج الشركات الشريكة الموثّقة — اطلب سعرها على واتساب.</p>
+      <section className="relative overflow-hidden bg-ink pb-12 text-white">
+        <Photo id={(destPlace ?? PHOTOS.istanbulAlt).photo} alt="" priority sizes="100vw" className="absolute inset-0 h-full w-full" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/80 to-ink" />
+        <div className="container-site relative flex flex-col gap-3 pt-14">
+          <span className="eyebrow">برامجنا</span>
+          <h1 className="text-4xl font-extrabold md:text-5xl">{destPlace ? `برامجنا في ${destPlace.name}` : "برامج صمّمها فريق سفير"}</h1>
+          <p className="max-w-2xl text-lg leading-9 text-slate-body">كل برنامج يشمل الإقامة والتنقلات والجولات المذكورة، يوماً بيوم. احجز كما هو، أو اطلب تعديله على مقاسك.</p>
         </div>
       </section>
+
       <main className="container-site flex flex-col gap-5 pb-24 pt-7">
-        <nav aria-label="مصدر العرض" className="flex gap-1 self-start rounded-2xl bg-slate-soft p-1 dark:bg-night-soft">
-          {SOURCES.map((s) => (
-            <Link key={s.v} href={href({ source: s.v })} aria-current={(source ?? "") === s.v ? "page" : undefined}
-              className={`min-h-[44px] content-center rounded-xl px-4 font-bold ${(source ?? "") === s.v ? "bg-white shadow-card dark:bg-night-surface" : "muted"}`}>{s.label}</Link>
-          ))}
+        <nav aria-label="نوع البرنامج" className="flex flex-wrap gap-2">
+          <Link href={href({ type: "" })} className={!type ? "chip-on" : "chip-off"}>كل الأنواع</Link>
+          {types.map((t) => <Link key={t} href={href({ type: t })} className={type === t ? "chip-on" : "chip-off"}>{TRIP_TYPE_LABELS[t]}</Link>)}
         </nav>
-        <nav aria-label="نوع الرحلة" className="flex flex-wrap gap-2">
-          <Link href={href({ type: "" })} className={!type ? "chip-on" : "chip-off"}>الكل</Link>
-          {TYPES.map((t) => <Link key={t} href={href({ type: t })} className={type === t ? "chip-on" : "chip-off"}>{TRIP_TYPE_LABELS[t]}</Link>)}
+        <nav aria-label="الوجهة" className="flex flex-wrap gap-2">
+          <Link href={href({ dest: "" })} className={!dest ? "chip-on" : "chip-off"}>كل الوجهات</Link>
+          {dests.map((d) => <Link key={d.key} href={href({ dest: d.key })} className={dest === d.key ? "chip-on" : "chip-off"}>{d.name}</Link>)}
         </nav>
-        {offers.length ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{offers.map((o) => <OfferCard key={o.id} o={o} />)}</div>
+
+        {programs.length ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{programs.map((o) => <OfferCard key={o.id} o={o} />)}</div>
         ) : (
-          <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-slate-line2 p-14 text-center dark:border-night-line2">
-            <span className="text-xl font-extrabold">لا توجد عروض بهذه الفلاتر حالياً</span>
-            <span className="body">أخبرنا بما تريد ونجهّز لك برنامجاً خاصاً.</span>
-            <Link href={type ? `/plan?type=${type}` : "/plan"} className="btn-gold">خطّط رحلتك معنا</Link>
+          <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-night-line2 p-14 text-center">
+            <span className="text-xl font-extrabold">لا يوجد برنامج جاهز بهذا الاختيار بعد</span>
+            <span className="body">نصمّم لك برنامجاً خاصاً ونرسله على واتساب مع التكاليف.</span>
+            <Link href={`/plan?${new URLSearchParams({ ...(type ? { type } : {}), ...(destPlace ? { destination: destPlace.name } : {}) })}`} className="btn-gold">صمّم رحلتك بنفسك</Link>
           </div>
         )}
       </main>
